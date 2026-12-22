@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TradeBay — #1 Free Trading Academy, 67,000 Tasks &amp; Paper Trading Simulator</title>
+  <meta name="description" content="TradeBay is a 100% free platform to learn trading from scratch. Master 67,000 interactive trading tasks, take timed exams graded E–A*, practice on a live paper-trading terminal, and join a verified community." />
+  <meta name="keywords" content="TradeBay, learn trading free, trading academy, paper trading simulator, crypto trading course, forex education, stock market tasks, candlestick patterns, risk management, trading exams, Raul Bayram" />
+  <meta name="author" content="Raul Bayram" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TradeBay" />
+  <meta property="og:title" content="TradeBay — 100% Free Platform to Learn Trading" />
+  <meta property="og:description" content="67,000 trading tasks, timed E–A* certification exams, live paper trading terminal, and verified trader community. Start for free." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TradeBay — 100% Free Platform to Learn Trading" />
+  <meta name="twitter:description" content="Master trading with 67,000 structured tasks, E–A* exams, and a realistic paper-trading terminal." />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TradeBay",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "author": { "@type": "Person", "name": "Raul Bayram" },
+      "description": "100% Free Platform to Learn Trading with 67,000 practice tasks, timed exams graded E to A*, and a paper-trading simulator."
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- Black Ban Screen Overlay -->
+  <div id="ban-overlay" class="ban-overlay hidden">
+    <div class="ban-card animate-pop">
+      <div class="ban-badge">SUSPENDED</div>
+      <h1>You Are Banned</h1>
+      <p id="ban-message" class="ban-message">Your account has been suspended.</p>
+      <p id="ban-countdown" class="ban-countdown mono"></p>
+      <button id="ban-logout-btn" class="btn btn-ghost" style="margin-top:20px;border-color:#333;color:#ccc;">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- Declined Terms Lock Screen -->
+  <div id="declined-gate" class="gate-overlay hidden">
+    <div class="gate-card declined-card animate-pop">
+      <div class="gate-icon danger-icon">!</div>
+      <h2>Access Restricted</h2>
+      <p>To enter and use TradeBay, you must accept the platform instructions and terms. Without accepting them, platform features will not work.</p>
+      <button id="reopen-terms-btn" class="btn btn-primary">Review Instructions Again</button>
+    </div>
+  </div>
+
+  <!-- Mandatory Scrollable Terms / Instructions Gate -->
+  <div id="terms-gate" class="gate-overlay hidden">
+    <div class="gate-card terms-card animate-pop">
+      <div class="terms-header">
+        <div class="brand-badge">TB</div>
+        <div>
+          <h2>TradeBay Platform Guide &amp; Rules</h2>
+          <p class="muted">Please scroll all the way down to enable the Accept button.</p>
+        </div>
+      </div>
+      <div id="terms-scroll-box" class="terms-scroll-box">
+        <h3>1. Welcome to TradeBay Academy</h3>
+        <p>TradeBay is a 100% free interactive trading education platform and paper-trading simulator. Every lesson, assignment, exam, and simulated trade is built to help you develop real market discipline without risking real capital.</p>
+
+        <h3>2. Curriculum &amp; 67,000 Tasks</h3>
+        <p>Learn TradeBay includes 10 structured modules covering Market Foundations, Candlesticks, Market Structure, Supply &amp; Demand, Risk Management, Liquidity, Technical Indicators, Macroeconomics, Quantitative Concepts, and Trading Psychology. Each lesson unlocks 12 tasks (minimum 6 correct required to pass). Completing the curriculum unlocks the 50-question General Exam.</p>
+
+        <h3>3. Exams &amp; Grading Scale (E to A*)</h3>
+        <p>Stage exams and the General Exam are timed assessments graded from <strong>E</strong> up to <strong>A*</strong> (with distinction stars on <strong>B*</strong> and <strong>A*</strong>). Review all your results in Exam Grades.</p>
+
+        <h3>4. Paper Trading Simulator</h3>
+        <p>In Try Trading, set your own starting capital and practice simulated long/short positions with live price action, leverage, and P&amp;L tracking. No real money is involved.</p>
+
+        <h3>5. Community Chat &amp; 2-Day Retention</h3>
+        <p>Discuss setups and share your scores in section comments and Community Chat. Messages older than 2 days are archived locally on your device and removed from the central database.</p>
+
+        <h3>6. Verified Blue Checkmark</h3>
+        <p>Follow the two official Instagram accounts in Get Verified, upload your proof screenshot, and submit for moderator review to earn the blue checkmark next to your name and avatar.</p>
+
+        <h3>7. Account Security &amp; 6-Digit PIN</h3>
+        <p>Password recovery requires at least 4 characters of your previous password and enforces progressive cooldowns (30 seconds, 2 minutes, 10 minutes, 2 hours) on incorrect attempts.</p>
+
+        <h3>8. Educational Disclaimer</h3>
+        <p>All content on TradeBay is strictly educational and does not constitute financial advice.</p>
+        <div class="terms-end-marker">End of Instructions — You may now accept or decline below.</div>
+      </div>
+      <div class="terms-footer">
+        <span id="scroll-status" class="scroll-status">Scroll to the bottom to unlock Accept</span>
+        <div class="terms-actions">
+          <button id="decline-terms-btn" class="btn btn-danger-outline">Decline</button>
+          <button id="accept-terms-btn" class="btn btn-primary" disabled>Accept &amp; Enter TradeBay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6-Digit PIN Lock Overlay -->
+  <div id="pin-lock-overlay" class="gate-overlay hidden">
+    <div class="gate-card pin-card animate-pop">
+      <div class="gate-icon">🔒</div>
+      <h2>Enter Your 6-Digit PIN</h2>
+      <p class="muted">Account PIN lock is enabled for <strong id="pin-lock-user">Trader</strong>.</p>
+      <div class="input-with-toggle pin-toggle-wrap">
+        <input type="password" id="pin-unlock-input" maxlength="6" inputmode="numeric" placeholder="••••••" class="pin-input" />
+        <button type="button" class="toggle-vis-btn" data-target="pin-unlock-input">Show</button>
+      </div>
+      <p id="pin-unlock-error" class="error-text hidden"></p>
+      <div class="pin-actions">
+        <button id="pin-unlock-btn" class="btn btn-primary">Unlock</button>
+        <button id="pin-logout-btn" class="btn btn-ghost">Switch Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Landing Page (Floating Pill Navbar + Blue Gradient Hero + 3 Crypto Showcase Cards) -->
+  <div id="auth-screen" class="landing-screen">
+    <header class="landing-pill-header">
+      <div class="landing-pill-nav">
+        <div class="brand-row-inline">
+          <div class="brand-logo small">TB</div>
+          <span class="landing-brand-name">TradeBay</span>
+        </div>
+        <nav class="landing-nav-links">
+          <a href="#landing-showcase" class="landing-nav-link">Curriculum</a>
+          <a href="#landing-showcase" class="landing-nav-link">Terminal</a>
+          <a href="#landing-showcase" class="landing-nav-link">Community</a>
+        </nav>
+        <div class="landing-header-actions">
+          <button type="button" id="open-login-modal-btn" class="btn-text-dark">Sign in</button>
+          <button type="button" id="open-register-modal-btn" class="btn btn-pill-indigo">Start for free ›</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section class="landing-hero-center animate-fade-up">
+        <span class="landing-pill">100% Free Platform to Learn Trading</span>
+        <h1 class="landing-headline">Learn to trade markets with real structure, completely free</h1>
+        <p class="landing-subhead">
+          67,000 structured trading tasks, timed certification exams graded E–A*, realistic paper-trading terminal, and verified trader community.
+        </p>
+        <div class="landing-badges-row">
+          <span class="glass-chip">67,000 Tasks</span>
+          <span class="glass-chip">Paper Terminal</span>
+          <span class="glass-chip">E–A* Exams</span>
+        </div>
+        <div class="landing-cta-row" style="justify-content:center;margin-top:22px;">
+          <button type="button" id="hero-register-btn" class="btn btn-white-pill">Start Learning Free ›</button>
+          <button type="button" id="hero-login-btn" class="btn btn-glass-pill">Sign In</button>
+        </div>
+      </section>
+
+      <section id="landing-showcase" class="showcase-grid animate-fade-up">
+        <!-- Card 1: Crypto Market BTC/USD -->
+        <div class="showcase-card">
+          <div class="showcase-card-head">
+            <span class="mono" style="font-weight:700;color:#111827;">@BTC/USD</span>
+            <span class="showcase-up">+4.82%</span>
+          </div>
+          <div class="crypto-visual-box">
+            <svg viewBox="0 0 240 120" class="crypto-chart-svg">
+              <defs>
+                <linearGradient id="btcArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2563eb" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 95 L32 82 L64 88 L96 60 L128 66 L160 40 L192 46 L240 18 L240 120 L0 120 Z" fill="url(#btcArea)"/>
+              <path d="M0 95 L32 82 L64 88 L96 60 L128 66 L160 40 L192 46 L240 18" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="crypto-coin-tag">₿ Bitcoin Paper Pair · $94,250</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Verified Trader Review / Comments -->
+        <div class="showcase-card">
+          <div class="showcase-stars">★★★★★</div>
+          <p class="showcase-quote">
+            "TradeBay made learning market structure and risk management crystal clear. Passed Module 4 with an A* and practiced every setup on the paper terminal!"
+          </p>
+          <div class="showcase-author">
+            <div class="showcase-avatar">RB</div>
+            <div>
+              <strong>Raul Bayram <span class="verified-badge" style="width:15px;height:15px;font-size:0.6rem;">✓</span></strong>
+              <span class="muted small-text" style="display:block;">Verified Trader · 67,000 Tasks</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Crypto Altcoin & Order Flow -->
+        <div class="showcase-card">
+          <div class="showcase-card-head">
+            <span class="mono" style="font-weight:700;color:#111827;">@ETH/USD</span>
+            <span class="showcase-up">+3.15%</span>
+          </div>
+          <div class="crypto-visual-box eth-box">
+            <svg viewBox="0 0 240 120" class="crypto-chart-svg">
+              <rect x="20" y="54" width="12" height="36" rx="3" fill="#16a34a"/>
+              <rect x="46" y="42" width="12" height="40" rx="3" fill="#16a34a"/>
+              <rect x="72" y="50" width="12" height="28" rx="3" fill="#dc2626"/>
+              <rect x="98" y="34" width="12" height="44" rx="3" fill="#16a34a"/>
+              <rect x="124" y="28" width="12" height="38" rx="3" fill="#16a34a"/>
+              <rect x="150" y="38" width="12" height="25" rx="3" fill="#dc2626"/>
+              <rect x="176" y="20" width="12" height="46" rx="3" fill="#16a34a"/>
+              <rect x="202" y="14" width="12" height="42" rx="3" fill="#16a34a"/>
+            </svg>
+            <div class="crypto-coin-tag">Ξ Ethereum Candles · Live Sim</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Auth Modal (Login / Register / Forgot Password) -->
+  <div id="auth-modal" class="modal-overlay hidden">
+    <div class="auth-card animate-pop">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div class="brand-row-inline">
+          <div class="brand-logo small">TB</div>
+          <strong>TradeBay Account</strong>
+        </div>
+        <button type="button" id="close-auth-modal-btn" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button class="auth-tab" data-auth-tab="register">Register</button>
+        <button class="auth-tab" data-auth-tab="forgot">Forgot Password</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <div class="form-group">
+          <label for="login-identifier">Username or Email</label>
+          <input type="text" id="login-identifier" required placeholder="Enter username or email" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="login-password" required placeholder="Enter your password" />
+            <button type="button" class="toggle-vis-btn" data-target="login-password">Show</button>
+          </div>
+        </div>
+        <p id="login-error" class="error-text hidden"></p>
+        <button type="submit" class="btn btn-primary btn-full">Sign In to TradeBay</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" required minlength="3" placeholder="e.g. AlexTrader" />
+          </div>
+          <div class="form-group">
+            <label for="reg-birth-year">Birth Year (2015 or earlier)</label>
+            <input type="number" id="reg-birth-year" required min="1920" max="2026" placeholder="e.g. 2004" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <div class="input-with-toggle">
+              <input type="password" id="reg-password" required minlength="6" placeholder="Min 6 chars" />
+              <button type="button" class="toggle-vis-btn" data-target="reg-password">Show</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-password-confirm">Confirm Password</label>
+            <div class="input-with-toggle">
+              <input type="password" id="reg-password-confirm" required minlength="6" placeholder="Repeat password" />
+              <button type="button" class="toggle-vis-btn" data-target="reg-password-confirm">Show</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-pin">6-Digit Security PIN (Numbers Only)</label>
+          <div class="input-with-toggle">
+            <input type="password" id="reg-pin" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" placeholder="Exactly 6 digits (e.g. 482910)" />
+            <button type="button" class="toggle-vis-btn" data-target="reg-pin">Show</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Choose Your Avatar (or Upload Image)</label>
+          <div class="avatar-picker" id="reg-avatar-picker">
+            <button type="button" class="avatar-choice selected" data-avatar="🐂">🐂</button>
+            <button type="button" class="avatar-choice" data-avatar="🐻">🐻</button>
+            <button type="button" class="avatar-choice" data-avatar="📈">📈</button>
+            <button type="button" class="avatar-choice" data-avatar="🦅">🦅</button>
+            <button type="button" class="avatar-choice" data-avatar="💎">💎</button>
+            <label class="custom-file-btn btn-sm">
+              <span id="reg-avatar-filename">Upload Image</span>
+              <input type="file" id="reg-avatar-file" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+        <p id="reg-error" class="error-text hidden"></p>
+        <button type="submit" class="btn btn-primary btn-full">Create Free Account</button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="forgot-form" class="auth-form hidden">
+        <div class="info-banner">
+          Enter your username/email and <strong>at least 4 characters</strong> of your previous password to set a new password.
+        </div>
+        <div class="form-group">
+          <label for="forgot-identifier">Username or Email</label>
+          <input type="text" id="forgot-identifier" required placeholder="Enter username or email" />
+        </div>
+        <div class="form-group">
+          <label for="forgot-partial">At Least 4 Characters of Old Password</label>
+          <input type="text" id="forgot-partial" required minlength="4" placeholder="Enter at least 4 characters from old password" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="forgot-new-pw">New Password</label>
+            <div class="input-with-toggle">
+              <input type="password" id="forgot-new-pw" required minlength="6" placeholder="New password" />
+              <button type="button" class="toggle-vis-btn" data-target="forgot-new-pw">Show</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="forgot-new-pw2">Confirm New Password</label>
+            <div class="input-with-toggle">
+              <input type="password" id="forgot-new-pw2" required minlength="6" placeholder="Repeat password" />
+              <button type="button" class="toggle-vis-btn" data-target="forgot-new-pw2">Show</button>
+            </div>
+          </div>
+        </div>
+        <p id="forgot-error" class="error-text hidden"></p>
+        <p id="forgot-success" class="success-text hidden"></p>
+        <button type="submit" id="forgot-submit-btn" class="btn btn-primary btn-full">Verify &amp; Reset Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo small">TB</div>
+        <div>
+          <span class="sidebar-brand">TradeBay</span>
+          <span class="sidebar-version" id="secret-admin-trigger" title="By Raul Bayram">By Raul Bayram</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Academy</div>
+        <button class="nav-item active" data-view="learn">
+          <span class="nav-icon">📚</span>
+          <span>Learn TradeBay</span>
+        </button>
+        <button class="nav-item" data-view="exams">
+          <span class="nav-icon">📝</span>
+          <span>Exams</span>
+        </button>
+        <button class="nav-item" data-view="exam-grades">
+          <span class="nav-icon">🏅</span>
+          <span>Exam Grades</span>
+        </button>
+
+        <div class="nav-section-label">Trading</div>
+        <button class="nav-item" data-view="trade">
+          <span class="nav-icon">📊</span>
+          <span>Try Trading</span>
+        </button>
+
+        <div class="nav-section-label">Community &amp; Account</div>
+        <button class="nav-item" data-view="chat">
+          <span class="nav-icon">💬</span>
+          <span>Community Chat</span>
+        </button>
+        <button class="nav-item" data-view="verify">
+          <span class="nav-icon">☑️</span>
+          <span>Get Verified</span>
+        </button>
+        <button class="nav-item hidden" id="nav-approvals" data-view="approvals">
+          <span class="nav-icon">🛡️</span>
+          <span>Verification Approvals</span>
+        </button>
+        <button class="nav-item" data-view="about">
+          <span class="nav-icon">📈</span>
+          <span>About Account</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div id="sidebar-avatar" class="avatar-circle"></div>
+          <div class="user-mini-info">
+            <div class="user-name-line">
+              <span id="sidebar-username">Trader</span>
+              <span id="sidebar-verified-badge" class="verified-badge hidden" title="Verified Trader">✓</span>
+            </div>
+            <span id="sidebar-stage-label" class="muted small-text">Module 1 · Lesson 1</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="btn btn-ghost mobile-only">☰</button>
+          <h1 id="view-title">Learn TradeBay</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="pill-stat">
+            <span class="muted">Tasks Done:</span>
+            <strong id="topbar-tasks">0 / 67,000</strong>
+          </div>
+          <div class="pill-stat">
+            <span class="muted">Paper Balance:</span>
+            <strong id="topbar-balance">$10,000.00</strong>
+          </div>
+          <button id="topbar-settings-btn" class="icon-btn" title="Settings">⚙️</button>
+        </div>
+      </header>
+
+      <div id="view-container" class="view-container">
+        <!-- Dynamic views rendered by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Early Exam / Section Complete Popup Modal -->
+  <div id="exam-popup-modal" class="modal-overlay hidden">
+    <div class="modal-card animate-pop">
+      <div class="modal-icon">🎓</div>
+      <h2>Section Assignments Complete!</h2>
+      <p id="exam-popup-text">Your assignments for this section are complete. To take the exam, head over to the <strong>Exams</strong> section.</p>
+      <div class="modal-actions">
+        <button id="exam-popup-close" class="btn btn-ghost">Stay Here</button>
+        <button id="exam-popup-go" class="btn btn-primary">Go to Exams</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Size Screenshot Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-overlay hidden">
+    <div class="lightbox-card animate-pop">
+      <button id="lightbox-close" class="btn btn-ghost lightbox-close">✕ Close</button>
+      <img id="lightbox-img" src="" alt="Verification Screenshot" />
+      <p id="lightbox-caption" class="muted"></p>
+    </div>
+  </div>
+
+  <!-- Hidden Admin Panel Modal -->
+  <div id="admin-modal" class="modal-overlay hidden">
+    <div class="modal-card admin-modal-card animate-pop">
+      <div class="admin-modal-header">
+        <h2>🔐 TradeBay Admin Console</h2>
+        <button id="admin-close-btn" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <div id="admin-auth-view">
+        <p class="muted">Enter the master administrator password to inspect all user records and unlock exams early.</p>
+        <div class="form-group">
+          <label for="admin-password-input">Master Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="admin-password-input" placeholder="Enter admin password" />
+            <button type="button" class="toggle-vis-btn" data-target="admin-password-input">Show</button>
+          </div>
+        </div>
+        <p id="admin-auth-error" class="error-text hidden"></p>
+        <button id="admin-login-btn" class="btn btn-primary">Unlock Admin Console</button>
+      </div>
+      <div id="admin-dashboard-view" class="hidden">
+        <div class="admin-toolbar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button id="admin-tab-users" class="btn btn-primary btn-sm">Users &amp; Bans</button>
+            <button id="admin-tab-verify" class="btn btn-ghost btn-sm">Verification &amp; Screenshots</button>
+            <span id="admin-online-badge" class="badge badge-success">● Online Now: 0</span>
+          </div>
+          <button id="admin-refresh-btn" class="btn btn-ghost btn-sm">↻ Refresh</button>
+        </div>
+        <div id="admin-users-table-wrap" class="admin-table-wrap"></div>
+        <div id="admin-verify-wrap" class="admin-table-wrap hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script defer src="config.js"></script>
+  <script defer src="curriculum.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
